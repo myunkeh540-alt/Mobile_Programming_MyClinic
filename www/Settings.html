@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Settings - Clinic Admin</title>
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f4f6f9;
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      height: calc(100vh - 40px);
+      width: 250px;
+      position: fixed;
+      top: 40px; 
+      left: 0;
+      background-color: #2c3e50;
+      padding-top: 20px;
+      color: white;
+      transition: all 0.3s ease;
+      z-index: 1020; 
+    }
+
+    .sidebar .brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 30px;
+      display: block;
+      color: white;
+      text-decoration: none;
+    }
+
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.7);
+      padding: 12px 20px;
+      margin: 4px 15px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .sidebar .nav-link:hover, .sidebar .nav-link.active {
+      color: #fff;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar .nav-link i { margin-right: 10px; font-size: 1.1rem; }
+
+    .main-content {
+      margin-left: 250px;
+      padding: 20px;
+      margin-top: 40px; 
+      transition: all 0.3s ease;
+    }
+
+    .top-navbar {
+      background-color: white;
+      border-radius: 10px;
+      padding: 10px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+
+    .settings-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      border: none;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { margin-left: -250px; }
+      .sidebar.show { margin-left: 0; }
+      .main-content { margin-left: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header id="header" class="header fixed-top bg-white shadow-sm">
+      <div class="topbar d-flex align-items-center dark-background">
+        <div class="container-fluid d-flex justify-content-center justify-content-md-between px-4">
+          <div class="contact-info d-flex align-items-center">
+            <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:contact@example.com">contact@example.com</a></i>
+            <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 5589 55488 55</span></i>
+          </div>
+        </div>
+      </div>
+  </header>
+
+  <nav class="sidebar" id="sidebar">
+    <a href="Admin.html" class="brand"><i class="bi bi-hospital"></i> Clinic Admin</a>
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link" href="Admin.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#"><i class="bi bi-calendar-event"></i> Appointments</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#"><i class="bi bi-people"></i> Patients</a>
+      </li>
+      <li class="nav-item mt-4">
+        <a class="nav-link text-danger" href="SignIn.html"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    
+    <header class="top-navbar d-flex justify-content-between align-items-center">
+      <button class="btn btn-light d-md-none" id="sidebarToggle"><i class="bi bi-list"></i></button>
+      <div class="d-none d-md-block">
+          <span class="text-muted fw-semibold">System Settings</span>
+      </div>
+      <div class="d-flex align-items-center">
+        <div class="dropdown">
+          <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=0d6efd&color=fff" alt="Profile" width="32" height="32" class="rounded-circle me-2">
+            <strong>Admin</strong>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="dropdownUser">
+            <li><a class="dropdown-item" href="Settings.html">Settings</a></li>
+            <li><a class="dropdown-item" href="Profile.html">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="SignIn.html">Sign out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+      <h3 class="fw-bold mb-0 text-dark">Settings</h3>
+    </div>
+
+    <div class="card settings-card">
+        <div class="card-header bg-white pt-3 pb-0 border-bottom">
+            <ul class="nav nav-tabs border-bottom-0" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-semibold text-dark" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab" aria-selected="true">General Info</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold text-muted" id="notifications-tab" data-bs-toggle="tab" data-bs-target="#notifications" type="button" role="tab" aria-selected="false">Notifications</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold text-muted" id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button" role="tab" aria-selected="false">Security</button>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body p-4">
+            <div class="tab-content" id="settingsTabsContent">
+                
+                <div class="tab-pane fade show active" id="general" role="tabpanel">
+                    <h5 class="mb-4">Clinic Configuration</h5>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Clinic Name</label>
+                                <input type="text" class="form-control" value="City Health Clinic">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Support Email</label>
+                                <input type="email" class="form-control" value="contact@example.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Contact Phone</label>
+                                <input type="text" class="form-control" value="+1 5589 55488 55">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Timezone</label>
+                                <select class="form-select">
+                                    <option selected>Asia/Kuala_Lumpur (GMT+8)</option>
+                                    <option>UTC (GMT+0)</option>
+                                    <option>America/New_York (GMT-5)</option>
+                                </select>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane fade" id="notifications" role="tabpanel">
+                    <h5 class="mb-4">Alert Preferences</h5>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="emailAlerts" checked>
+                        <label class="form-check-label fw-semibold" for="emailAlerts">Email Alerts</label>
+                        <div class="form-text">Receive an email when a new appointment is booked.</div>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="smsAlerts">
+                        <label class="form-check-label fw-semibold" for="smsAlerts">SMS Notifications</label>
+                        <div class="form-text">Send automated SMS reminders to patients.</div>
+                    </div>
+                    <button class="btn btn-primary mt-3">Update Preferences</button>
+                </div>
+
+                <div class="tab-pane fade" id="security" role="tabpanel">
+                    <h5 class="mb-4">System Security</h5>
+                    
+                    <form id="securityForm" class="needs-validation" novalidate>
+                        <div class="row g-3">
+                            
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Current Password</label>
+                                <div class="input-group has-validation">
+                                    <input type="password" class="form-control" id="currentPassword" required>
+                                    <button class="btn btn-outline-secondary toggle-password" type="button" data-target="currentPassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <div class="invalid-feedback">Please enter your current password.</div>
+                                </div>
+                            </div>
+                            <div class="w-100"></div> <div class="col-md-6">
+                                <label class="form-label fw-semibold">New Password</label>
+                                <div class="input-group has-validation">
+                                    <input type="password" class="form-control" id="newPassword" minlength="8" required>
+                                    <button class="btn btn-outline-secondary toggle-password" type="button" data-target="newPassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <div class="invalid-feedback" id="newPasswordFeedback">Password must be at least 8 characters.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Confirm New Password</label>
+                                <div class="input-group has-validation">
+                                    <input type="password" class="form-control" id="confirmNewPassword" minlength="8" required>
+                                    <button class="btn btn-outline-secondary toggle-password" type="button" data-target="confirmNewPassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <div class="invalid-feedback" id="confirmPasswordFeedback">Passwords do not match.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-danger">Update Password</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    $(document).ready(function() {
+        
+        // 1. Password Eye Icon Toggle Logic
+        $('.toggle-password').on('click', function() {
+            const targetId = $(this).data('target');
+            const input = document.getElementById(targetId);
+            const icon = $(this).find('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.removeClass('bi-eye').addClass('bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.removeClass('bi-eye-slash').addClass('bi-eye');
+            }
+        });
+
+        // 2. Mobile Sidebar Toggle
+        $('#sidebarToggle').on('click', function() {
+            $('#sidebar').toggleClass('show');
+        });
+
+        // 3. Load User Data from localStorage
+        const savedName = localStorage.getItem('clinicUserFullName');
+        if (savedName) {
+            const profileNameElement = document.querySelector('#dropdownUser strong');
+            if (profileNameElement) {
+                profileNameElement.textContent = savedName;
+            }
+            const avatarImg = document.querySelector('#dropdownUser img');
+            if (avatarImg) {
+                avatarImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(savedName)}&background=0d6efd&color=fff`;
+            }
+        }
+
+        // 4. Custom Password Validation Logic
+        const securityForm = document.getElementById('securityForm');
+        const currentPassword = document.getElementById('currentPassword');
+        const newPassword = document.getElementById('newPassword');
+        const confirmNewPassword = document.getElementById('confirmNewPassword');
+        const newPasswordFeedback = document.getElementById('newPasswordFeedback');
+        const confirmPasswordFeedback = document.getElementById('confirmPasswordFeedback');
+
+        function validatePasswords() {
+            newPassword.setCustomValidity('');
+            confirmNewPassword.setCustomValidity('');
+
+            if (currentPassword.value && newPassword.value && currentPassword.value === newPassword.value) {
+                newPassword.setCustomValidity('Same as current');
+                newPasswordFeedback.textContent = 'New password cannot be the same as your current password.';
+            } 
+            else if (newPassword.value.length > 0 && newPassword.value.length < 8) {
+                 newPassword.setCustomValidity('Too short');
+                 newPasswordFeedback.textContent = 'Password must be at least 8 characters.';
+            }
+
+            if (newPassword.value && confirmNewPassword.value && newPassword.value !== confirmNewPassword.value) {
+                confirmNewPassword.setCustomValidity('Mismatch');
+                confirmPasswordFeedback.textContent = 'Passwords do not match.';
+            }
+        }
+
+        currentPassword.addEventListener('input', validatePasswords);
+        newPassword.addEventListener('input', validatePasswords);
+        confirmNewPassword.addEventListener('input', validatePasswords);
+
+        // 5. Handle the Form Submission
+        securityForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            validatePasswords();
+
+            if (securityForm.checkValidity()) {
+                alert('Your password has been successfully updated!');
+                securityForm.reset(); 
+                securityForm.classList.remove('was-validated'); 
+            } else {
+                securityForm.classList.add('was-validated');
+            }
+        }, false);
+
+    });
+  </script>
+</body>
+</html>

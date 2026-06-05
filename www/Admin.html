@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Admin Dashboard - Clinic</title>
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f4f6f9;
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      height: calc(100vh - 40px);
+      width: 250px;
+      position: fixed;
+      top: 40px; 
+      left: 0;
+      background-color: #2c3e50;
+      padding-top: 20px;
+      color: white;
+      transition: all 0.3s ease;
+      z-index: 1020; 
+    }
+
+    .sidebar .brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 30px;
+      display: block;
+      color: white;
+      text-decoration: none;
+    }
+
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.7);
+      padding: 12px 20px;
+      margin: 4px 15px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .sidebar .nav-link:hover, .sidebar .nav-link.active {
+      color: #fff;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar .nav-link i {
+      margin-right: 10px;
+      font-size: 1.1rem;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      padding: 20px;
+      margin-top: 40px; 
+      transition: all 0.3s ease;
+    }
+
+    .top-navbar {
+      background-color: white;
+      border-radius: 10px;
+      padding: 10px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+
+    .metric-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid #0d6efd;
+    }
+    
+    .metric-card.success { border-left-color: #198754; }
+    .metric-card.warning { border-left-color: #ffc107; }
+    .metric-card.danger { border-left-color: #dc3545; }
+
+    .metric-icon {
+      font-size: 2.5rem;
+      color: #e9ecef;
+    }
+
+    .metric-title {
+      font-size: 0.9rem;
+      color: #6c757d;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #343a40;
+      margin: 0;
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { margin-left: -250px; }
+      .sidebar.show { margin-left: 0; }
+      .main-content { margin-left: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header id="header" class="header fixed-top bg-white shadow-sm">
+      <div class="topbar d-flex align-items-center dark-background">
+        <div class="container-fluid d-flex justify-content-center justify-content-md-between px-4">
+          <div class="contact-info d-flex align-items-center">
+            <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:contact@example.com">contact@example.com</a></i>
+            <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 5589 55488 55</span></i>
+          </div>
+        </div>
+      </div>
+  </header>
+
+  <nav class="sidebar" id="sidebar">
+    <a href="#" class="brand"><i class="bi bi-hospital"></i> Clinic Admin</a>
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link active" href="#"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#"><i class="bi bi-calendar-event"></i> Appointments</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#"><i class="bi bi-people"></i> Patients</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#"><i class="bi bi-person-badge"></i> Doctors</a>
+      </li>
+      <li class="nav-item mt-4">
+        <a class="nav-link text-danger" href="SignIn.html"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    
+    <header class="top-navbar d-flex justify-content-between align-items-center">
+      <button class="btn btn-light d-md-none" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <form class="d-flex w-50 ms-3 ms-md-0">
+        <div class="input-group">
+          <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search text-muted"></i></span>
+          <input type="search" class="form-control border-start-0 ps-0" placeholder="Search patients or IDs...">
+        </div>
+      </form>
+
+      <div class="d-flex align-items-center">
+        <a href="#" class="text-secondary position-relative me-4">
+          <i class="bi bi-bell fs-5"></i>
+          <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+            <span class="visually-hidden">New alerts</span>
+          </span>
+        </a>
+        <div class="dropdown">
+          <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=0d6efd&color=fff" alt="Profile" width="32" height="32" class="rounded-circle me-2">
+            <strong>Admin</strong>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="dropdownUser">
+            <li><a class="dropdown-item" href="Settings.html">Settings</a></li>
+            <li><a class="dropdown-item" href="Profile.html">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="SignIn.html">Sign out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+      <h3 class="fw-bold mb-0 text-dark">Dashboard Overview</h3>
+      <button class="btn btn-primary"><i class="bi bi-plus-circle"></i> New Appointment</button>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-md-3">
+        <div class="metric-card">
+          <div><div class="metric-title">Today's Patients</div><p class="metric-value">42</p></div>
+          <i class="bi bi-people-fill metric-icon"></i>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="metric-card success">
+          <div><div class="metric-title">Available Doctors</div><p class="metric-value">6</p></div>
+          <i class="bi bi-heart-pulse-fill metric-icon text-success opacity-50"></i>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="metric-card warning">
+          <div><div class="metric-title">Pending Approvals</div><p class="metric-value">14</p></div>
+          <i class="bi bi-clock-history metric-icon text-warning opacity-50"></i>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="metric-card danger">
+          <div><div class="metric-title">Cancellations</div><p class="metric-value">3</p></div>
+          <i class="bi bi-x-circle-fill metric-icon text-danger opacity-50"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <h5 class="fw-bold mb-3">Upcoming Appointments (Today)</h5>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Patient Name</th>
+              <th>Doctor</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="fw-bold">Sarah Jenkins</div><small class="text-muted">ID: #PT-8832</small></td>
+              <td>Dr. Emily Chen</td>
+              <td>09:00 AM</td>
+              <td><span class="badge bg-success">Confirmed</span></td>
+              <td><button class="btn btn-sm btn-outline-secondary">View</button></td>
+            </tr>
+            <tr>
+              <td><div class="fw-bold">Michael Ross</div><small class="text-muted">ID: #PT-4421</small></td>
+              <td>Dr. Robert Smith</td>
+              <td>10:30 AM</td>
+              <td><span class="badge bg-warning text-dark">Waiting</span></td>
+              <td><button class="btn btn-sm btn-outline-secondary">View</button></td>
+            </tr>
+            <tr>
+              <td><div class="fw-bold">David Kim</div><small class="text-muted">ID: #PT-1102</small></td>
+              <td>Dr. Emily Chen</td>
+              <td>11:15 AM</td>
+              <td><span class="badge bg-success">Confirmed</span></td>
+              <td>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="getValue()">
+                  View
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.toggle('show');
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedName = localStorage.getItem('clinicUserFullName');
+        if (savedName) {
+            const profileNameElement = document.querySelector('#dropdownUser strong');
+            if (profileNameElement) profileNameElement.textContent = savedName;
+            
+            const avatarImg = document.querySelector('#dropdownUser img');
+            if (avatarImg) avatarImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(savedName)}&background=0d6efd&color=fff`;
+        }
+    });
+  </script>
+
+<h1>My Simple Application</h1> <p></p>
+<input type="text" id="name">
+<input id=>
+<script>
+  function getValue()
+  {
+      window.alert(document.getElementById("name").value);
+  }
+  function popupName()
+  {
+      alert("Are you sure to edit users information?");
+  }
+</script>
+
+<input id="km" type="text" placeholder="Number Only" />
+<button onclick="Km2Miles()">Convert KM to Miles</button>
+<div id="outArea"></div>
+    </body>
+    <script>
+    function Km2Miles(){
+    var inpKM = document.getElementById("km").value;
+    var outMiles=inpKM * 0.6214;
+    document.getElementById("outArea").innerHTML = inpKM+"km is equal to "+outMiles+"miles";
+}
+</script>
+</html>

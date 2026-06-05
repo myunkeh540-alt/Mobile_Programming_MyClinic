@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP - Clinic</title>
+  
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    body { 
+      background-color: #f8f9fa; 
+    }
+    
+    /* Vertically center the main content and account for fixed header */
+    .main-center {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 80px; /* Space for the fixed topbar */
+    }
+
+    .otp-card { 
+      max-width: 400px; 
+      width: 100%; 
+      border-radius: 12px; 
+    }
+    
+    .otp-input { 
+      letter-spacing: 12px; 
+      font-size: 2.2rem; 
+      text-align: center; 
+      font-weight: bold; 
+      border-width: 2px;
+    }
+    
+    .otp-input:focus { 
+      border-color: #0d6efd; 
+      box-shadow: none; 
+    }
+
+    /* Maintain consistency with the dark topbar */
+    .dark-background {
+      background-color: #1a1e21; /* Match your main.css dark theme if applicable */
+      color: white;
+    }
+    
+    .contact-info a {
+      color: white;
+      text-decoration: none;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header id="header" class="header fixed-top bg-white shadow-sm">
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex justify-content-center justify-content-md-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-envelope d-flex align-items-center">
+            <a href="mailto:contact@example.com">contact@example.com</a>
+          </i>
+          <i class="bi bi-phone d-flex align-items-center ms-4">
+            <span class="ms-2">+1 5589 55488 55</span>
+          </i>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="main-center">
+    <div class="container px-3">
+      <div class="card shadow-sm otp-card border-0 mx-auto">
+        <div class="card-body p-4 p-md-5 text-center">
+          <div class="mb-3">
+            <i class="bi bi-shield-check text-primary" style="font-size: 3rem;"></i>
+          </div>
+          <h3 class="fw-bold text-primary">Verify Code</h3>
+          <p class="text-muted small">Enter the 6-digit code we just "sent" to your email address.</p>
+
+          <form id="otpForm" novalidate>
+            <div class="mb-4">
+              <input type="text" class="form-control otp-input" id="userOTP" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="------" required>
+              <div id="errorMessage" class="text-danger mt-2 d-none">Incorrect OTP. Please check the code and try again.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Verify & Proceed</button>
+            
+            <div class="mt-4">
+              <p class="text-muted small mb-0">Didn't get the code?</p>
+              <a href="ForgotPassword.html" class="text-decoration-none small fw-bold">Resend Code</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  
+  <script>
+    $(document).ready(function() {
+      $('#otpForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        const enteredOTP = $('#userOTP').val();
+        const storedOTP = localStorage.getItem('verification_otp');
+
+        // Note: For demonstration, if no OTP is in localStorage, use a fallback '123456'
+        const validOTP = storedOTP || '123456';
+
+        if (enteredOTP === validOTP) {
+          // Success
+          alert('Verification Successful!');
+          localStorage.removeItem('verification_otp'); 
+          window.location.href = "ResetPassword.html"; 
+        } else {
+          // Error
+          $('#errorMessage').removeClass('d-none');
+          $('#userOTP').addClass('is-invalid');
+        }
+      });
+
+      // Remove error styling when user types again
+      $('#userOTP').on('input', function() {
+        $(this).removeClass('is-invalid');
+        $('#errorMessage').addClass('d-none');
+      });
+    });
+  </script>
+
+</body>
+</html>
